@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nadejda Bejenari — Graphic Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #f5f5f3;
+      --text: #111111;
+      --muted: #5c5c5c;
+      --line: #dddddd;
+      --card: rgba(255,255,255,0.6);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.03;
+      background-image: radial-gradient(#000 0.5px, transparent 0.5px);
+      background-size: 8px 8px;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 48px 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(14px);
+      background: rgba(245,245,243,0.88);
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      transition: 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      padding: 80px 0;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(56px, 8vw, 108px);
+      line-height: 0.94;
+      letter-spacing: -0.06em;
+      margin-bottom: 32px;
+      max-width: 900px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: var(--muted);
+      max-width: 700px;
+      margin-bottom: 40px;
+    }
+
+    .pill {
+      display: inline-flex;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-size: 14px;
+      margin-bottom: 40px;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--line);
+      color: var(--text);
+      background: rgba(255,255,255,0.7);
+    }
+
+    .glass-card {
+      padding: 32px;
+      border-radius: 28px;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.7);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.04);
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .contact-item {
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      padding-bottom: 14px;
+    }
+
+    .contact-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .contact-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .contact-value {
+      font-size: 15px;
+      word-break: break-word;
+    }
+
+    section {
+      padding: 120px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    .about-text {
+      font-size: 28px;
+      line-height: 1.4;
+      letter-spacing: -0.03em;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .experience-item,
+    .project-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .experience-item:last-child,
+    .project-item:last-child {
+      border-bottom: none;
+    }
+
+    .role {
+      font-size: 28px;
+      margin-bottom: 10px;
+      letter-spacing: -0.03em;
+    }
+
+    .company {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .description {
+      max-width: 720px;
+      color: var(--muted);
+    }
+
+    .date {
+      color: var(--muted);
+      white-space: nowrap;
+      font-size: 14px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .skill-card {
+      padding: 28px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.55);
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .skill-card h3 {
+      margin-bottom: 18px;
+      font-size: 18px;
+    }
+
+    .skill-card p {
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 120px 0 80px;
+      text-align: center;
+    }
+
+    .footer-title {
+      font-size: clamp(42px, 6vw, 82px);
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+      margin-bottom: 24px;
+    }
+
+    .footer-text {
+      max-width: 620px;
+      margin: 0 auto 40px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .about-grid,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .experience-item,
+      .project-item {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 64px;
+      }
+
+      .about-text {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="noise"></div>
+
+<header class="container">
+  <div class="logo">Nadejda Bejenari</div>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero container">
+  <div class="hero-grid">
+
+    <div>
+      <div class="eyebrow">Graphic Designer · Visual Communication</div>
+
+      <h1>
+        Designing visual systems that communicate with clarity.
+      </h1>
+
+      <div class="pill">
+        Available for full-time, freelance projects & creative collaboration
+      </div>
+
+      <p>
+        Graphic designer focused on visual communication, brand identity, and content-oriented design.
+        Developing digital and print materials with attention to structure, storytelling, audience engagement,
+        and contemporary visual culture.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://nadia-thressa.notion.site/Graphic-Design-Portfolio-20780529a228808993dde579b8c8cc22" target="_blank">
+          View Portfolio
+        </a>
+
+        <a class="btn btn-secondary" href="mailto:nadia-thressa@gmail.com">
+          Contact Me
+        </a>
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <div class="contact-list">
+
+        <div class="contact-item">
+          <div class="contact-label">Email</div>
+          <div class="contact-value">nadia-thressa@gmail.com</div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-label">Portfolio</div>
+          <div class="contact-value">nadia-thressa.notion.site</div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value">linkedin.com/in/nadiathressa</div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-label">Location</div>
+          <div class="contact-value">Chișinău, Moldova · Open to Remote</div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-label">Languages</div>
+          <div class="contact-value">Russian C1 · Ukrainian B2 · English B1 · Romanian A2</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="about">
+  <div class="container about-grid">
+
+    <div>
+      <div class="section-title">About</div>
+    </div>
+
+    <div class="about-text">
+      I create structured and communication-focused visual systems across branding,
+      social media, print, and digital environments.
+      <br><br>
+      <span class="muted">
+        My approach combines storytelling, visual hierarchy, concept development,
+        and contemporary aesthetics with an interest in human-centered communication.
+      </span>
+    </div>
+
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+
+    <div class="section-title">Experience</div>
+
+    <div class="experience-item">
+      <div>
+        <div class="role">Graphic Designer</div>
+        <div class="company">ANVI Studio Group · Chișinău</div>
+        <div class="description">
+          Developed print-ready materials for advertising, packaging, and branded products.
+          Created communication-focused visual solutions from concept to final execution.
+        </div>
+      </div>
+
+      <div class="date">Jun 2025 — Nov 2025</div>
+    </div>
+
+    <div class="experience-item">
+      <div>
+        <div class="role">Freelance Graphic Designer</div>
+        <div class="company">Self-Employed</div>
+        <div class="description">
+          Developed visual identities, social media visuals, and communication materials for lifestyle and food-related projects.
+          Collaborated directly with clients on content presentation and visual communication.
+        </div>
+      </div>
+
+      <div class="date">Jan 2023 — Present</div>
+    </div>
+
+    <div class="experience-item">
+      <div>
+        <div class="role">Teacher of Civic Education</div>
+        <div class="company">Theoretical Lyceum "N.M. Spătaru"</div>
+        <div class="description">
+          Applied storytelling, structure, and communication principles in educational materials and presentations.
+        </div>
+      </div>
+
+      <div class="date">Aug 2021 — Aug 2024</div>
+    </div>
+
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+
+    <div class="section-title">Selected Projects</div>
+
+    <div class="project-item">
+      <div>
+        <div class="role">cosmoFOOD</div>
+        <div class="company">Brand Identity · Visual Communication · Presentation Design</div>
+        <div class="description">
+          Developed a visual identity and communication concept for a food brand, including naming participation,
+          logo direction, and presentation materials.
+        </div>
+      </div>
+
+      <div class="date">2026</div>
+    </div>
+
+    <div class="project-item">
+      <div>
+        <div class="role">Digital & Social Media Visuals</div>
+        <div class="company">Content Design · Visual Systems · Social Media</div>
+        <div class="description">
+          Created communication materials and social media visuals with a focus on clarity,
+          consistency, readability, and audience engagement.
+        </div>
+      </div>
+
+      <div class="date">2025</div>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+
+    <div class="section-title">Skills</div>
+
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <h3>Design Tools</h3>
+        <p>
+          Adobe Illustrator<br>
+          Adobe Photoshop<br>
+          Figma<br>
+          Canva
+        </p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Visual Communication</h3>
+        <p>
+          Brand Identity<br>
+          Content Design<br>
+          Social Media Design<br>
+          Typography<br>
+          Layout & Composition<br>
+          Visual Storytelling
+        </p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Additional</h3>
+        <p>
+          AI-Assisted Workflow<br>
+          Print Preparation<br>
+          Creative Research<br>
+          Basic HTML/CSS<br>
+          Notion
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="container">
+
+    <div class="footer-title">
+      Let's build<br>
+      meaningful visuals.
+    </div>
+
+    <div class="footer-text">
+      Available for full-time positions, freelance collaborations,
+      and creative digital projects.
+    </div>
+
+    <div class="hero-actions" style="justify-content:center;">
+      <a class="btn btn-primary" href="mailto:nadia-thressa@gmail.com">
+        Get in Touch
+      </a>
+
+      <a class="btn btn-secondary" href="https://nadia-thressa.notion.site/Graphic-Design-Portfolio-20780529a228808993dde579b8c8cc22" target="_blank">
+        Portfolio
+      </a>
+    </div>
+
+  </div>
+</footer>
+
+</body>
+</html>
